@@ -21,8 +21,6 @@ open macos/app/build/RecordMeeting.app
 
 <img src="docs/screenshots/welcome.png" width="360" alt="The welcome window shows where the menu bar icon is">
 
-The screenshots use made-up meetings. `scripts/screenshots/take-screenshots.sh` makes them again.
-
 **Features:**
 - Menu-bar icon - click to start/stop recording
 - Global hotkey `⌃⌥⌘R` works from any app
