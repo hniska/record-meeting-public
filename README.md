@@ -30,7 +30,8 @@ The screenshots use made-up meetings. `scripts/screenshots/take-screenshots.sh` 
 - Transcribes via AssemblyAI with speaker diarization
 - AssemblyAI key stored in macOS Keychain (prompted on first use)
 - Recordings saved to `~/Recordings/` as `.m4a`, transcripts as `.diarized.txt`
-- View recent recordings and transcripts directly in the app
+- One window for all meetings: search, transcript, notes, highlights, talk time per speaker, and a player that jumps to a timestamp
+- Optional live draft transcript on your Mac while you record (Parakeet on Core ML, no cloud)
 - macOS permissions (microphone, screen & audio recording) attach to the signed app bundle
 
 **Requirements:** macOS 14.2 (Sonoma) or later, Xcode Command Line Tools
@@ -38,6 +39,27 @@ The screenshots use made-up meetings. `scripts/screenshots/take-screenshots.sh` 
 ```bash
 xcode-select --install
 ```
+
+### Use the transcript with AI
+
+- **Continue in Claude or ChatGPT.** One click opens the Claude or ChatGPT desktop app with the transcript file attached and your prompt in the message box. Check the attachment, then send. If the app is not installed, the website opens and the prompt and the transcript go on the clipboard.
+- **Copy Transcript + Instructions** (in the same menu). Puts the prompt and the transcript on the clipboard, for any other chat tool.
+- **Meeting notes with Claude Code (optional).** If the `claude` CLI is installed and signed in, **Generate Notes** on the Notes tab (or a setting, after each transcript) writes `meeting_x.notes.md` beside the recording. It uses your own Claude subscription; no extra API key. The call has no tools, no MCP servers and no `CLAUDE.md`, so the notes depend only on the prompt.
+- **While you record (optional).** Rolling notes, or highlights: decisions, actions, risks, blockers and questions. Each highlight must quote the transcript word for word, or the app drops it.
+
+### Edit the prompts
+
+All prompts are in **Settings › Advanced › Prompts**. Change them to get notes in your own format, language or level of detail. **Restore Default** goes back to the default text.
+
+| Prompt | Used for | Placeholders |
+|---|---|---|
+| Copy for AI | Continue in Claude / ChatGPT, and Copy Transcript + Instructions | `{{TRANSCRIPT}}` |
+| Meeting notes | The notes file that Claude Code writes after the meeting | `{{TRANSCRIPT}}` |
+| Rolling notes | The notes that change during the recording | `{{SUMMARY}}`, `{{NEW}}` |
+| Live cards | The highlights found during the recording | `{{CARDS}}`, `{{NEW}}` |
+| Live cleanup | The Apple on-device model that adds punctuation to the live draft | `{{LANGUAGE}}`, `{{TEXT}}` |
+
+The default notes prompt asks for: context, participants, an executive summary, the main topics, decisions, action items (a table with owner and deadline), open questions, dates, risks, and a list of corrected terms. It tells the model not to invent facts or names, and to write in the language of the meeting. Read the default prompts in [`PromptTemplate.swift`](macos/app/Sources/RecordMeetingCore/PromptTemplate.swift).
 
 ---
 
