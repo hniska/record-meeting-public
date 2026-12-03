@@ -1,0 +1,9 @@
+macos/.audiotee/
+macos/app/.build/
+macos/app/build/
+mise.local.toml
+.DS_Store
+**/.DS_Store
+
+# Written by build.sh --notarize. Never commit it.
+RecordMeeting.zip

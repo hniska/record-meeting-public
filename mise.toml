@@ -1,0 +1,8 @@
+[tasks.test]
+description = "Run the macOS app test suite"
+dir = "macos/app"
+run = "swift run RecordMeetingTests"
+
+[tasks.build]
+description = "Build and sign the app for local use (zip goes to macos/app/build/)"
+run = "./macos/app/build.sh"
